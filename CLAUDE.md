@@ -14,9 +14,12 @@ before making changes.
 - **Tone:** Bold, young, streetwear. Anton headings, Space Grotesk body.
 - **Key goal of the site:** Browse the range, order online or for pickup with payment options, buyer accounts, model applications.
 
-Demo notes: products and prices live in `PRODUCTS` in `js/main.js` (`price: null` shows "Price TBC").
-Cart, checkout, accounts and the model form are front-end only (localStorage): no payments, no backend,
-no stored passwords. Going live needs a real e-commerce backend and a South African payment gateway.
+Demo notes: shared data (products, prices, branches, stock, statuses) lives in `js/data.js`
+(`price: null` shows "Price TBC"). `js/main.js` runs the shop; `admin.html` + `js/admin.js` is a demo
+staff dashboard (any login) for orders, stock per size, prices, show/hide products and model applications.
+Everything is front-end only (localStorage, per browser): no payments, no backend, no stored passwords,
+no photo uploads. Going live needs a real e-commerce back end with staff accounts and a South African
+payment gateway.
 
 ## Tech rules
 
