@@ -23,7 +23,7 @@ const pillClass = (s) => ({
 
 /* ---------- Login (demo) ---------- */
 function showApp() {
-  const staff = sessionStorage.getItem('cs_staff');
+  const staff = CS.staff();
   $('#login-view').hidden = !!staff;
   $('#app-view').hidden = !staff;
   if (staff) { $('#hello').textContent = `Signed in as ${staff}`; renderAll(); }
@@ -32,12 +32,12 @@ $('#login-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = e.target;
   if (!emailOk(f.email.value.trim()) || !f.password.value) { $('.form-error', f).textContent = 'Enter an email and password.'; return; }
-  sessionStorage.setItem('cs_staff', f.email.value.trim());
+  CS.staffSignIn(f.email.value.trim().toLowerCase());
   f.reset();
   showApp();
   $('#admin-main').focus();
 });
-$('#logout').addEventListener('click', () => { sessionStorage.removeItem('cs_staff'); showApp(); });
+$('#logout').addEventListener('click', () => { CS.staffSignOut(); location.href = 'index.html'; });
 
 /* ---------- Section nav ---------- */
 function showView(v) {
@@ -360,6 +360,7 @@ $('#reset-demo').addEventListener('click', () => {
 /* ---------- Render + live sync with the shop tab ---------- */
 function renderAll() { renderOverview(); renderOrders(); renderStock(); renderApps(); }
 window.addEventListener('storage', (e) => {
+  if (e.key === 'cs_staff') { showApp(); return; }
   if (e.key && e.key.startsWith('cs_') && !$('#app-view').hidden) {
     const active = document.activeElement;
     if (active && active.matches('input, select') && active.closest('#admin-main')) return; // don't disrupt typing

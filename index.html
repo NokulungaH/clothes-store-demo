@@ -45,6 +45,10 @@
       </nav>
 
       <div class="header-actions">
+        <a class="icon-btn admin-btn" id="admin-btn" href="admin.html" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Admin</span>
+        </a>
         <button class="icon-btn" id="account-btn" type="button" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
           <span class="icon-btn-label" id="account-label">Sign in</span>
@@ -374,6 +378,7 @@
       <div class="tabs" role="tablist" aria-label="Account">
         <button type="button" role="tab" id="tab-signin" aria-selected="true" aria-controls="panel-signin">Sign in</button>
         <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register" tabindex="-1">Create account</button>
+        <button type="button" role="tab" id="tab-staff" aria-selected="false" aria-controls="panel-staff" tabindex="-1">Staff</button>
       </div>
       <form id="panel-signin" role="tabpanel" aria-labelledby="tab-signin" novalidate>
         <div class="form-row"><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
@@ -388,7 +393,14 @@
         <p class="form-error" role="alert"></p>
         <button class="btn btn-block" type="submit">Create account</button>
       </form>
-      <p class="form-note">Demo only: details stay in this browser and passwords are not stored.</p>
+      <form id="panel-staff" role="tabpanel" aria-labelledby="tab-staff" hidden novalidate>
+        <p class="muted small">For store staff: manage orders, stock, prices and model applications.</p>
+        <div class="form-row"><label>Staff email<input name="email" type="email" autocomplete="username" required></label></div>
+        <div class="form-row"><label>Password<input name="password" type="password" autocomplete="current-password" required></label></div>
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn-block" type="submit">Sign in to admin</button>
+      </form>
+      <p class="form-note">Demo only: any details work, they stay in this browser and passwords are not stored.</p>
     </div>
     <div id="acc-user" hidden>
       <h2 id="acc-hello">Hi</h2>

@@ -352,8 +352,9 @@ function renderAccount() {
 }
 renderAccount();
 
+const ACC_TABS = ['signin', 'register', 'staff'];
 function selectTab(which) {
-  ['signin', 'register'].forEach((t) => {
+  ACC_TABS.forEach((t) => {
     const on = t === which;
     const tab = $(`#tab-${t}`);
     tab.setAttribute('aria-selected', String(on));
@@ -367,9 +368,23 @@ $('.tabs').addEventListener('click', (e) => {
 });
 $('.tabs').addEventListener('keydown', (e) => {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  const next = $('#tab-signin').getAttribute('aria-selected') === 'true' ? 'register' : 'signin';
+  const i = ACC_TABS.findIndex((t) => $(`#tab-${t}`).getAttribute('aria-selected') === 'true');
+  const next = ACC_TABS[(i + (e.key === 'ArrowRight' ? 1 : ACC_TABS.length - 1)) % ACC_TABS.length];
   selectTab(next);
   $(`#tab-${next}`).focus();
+});
+
+/* ---------- Staff sign-in (demo) -> admin ---------- */
+function renderStaff() { $('#admin-btn').hidden = !CS.staff(); }
+renderStaff();
+$('#panel-staff').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const email = f.email.value.trim().toLowerCase();
+  if (!emailOk(email) || !f.password.value) { $('.form-error', f).textContent = 'Enter your staff email and password.'; return; }
+  CS.staffSignIn(email);
+  f.reset();
+  location.href = 'admin.html';
 });
 
 function openAccount(tab = 'signin') {
@@ -463,6 +478,7 @@ mf.addEventListener('submit', (e) => {
 window.addEventListener('storage', (e) => {
   if (['cs_catalog', 'cs_stock'].includes(e.key)) { renderProducts(); renderCart(); }
   if (e.key === 'cs_orders' || e.key === 'cs_user') renderAccount();
+  if (e.key === 'cs_staff') renderStaff();
 });
 
 /* ---------- Reveal-on-scroll ---------- */

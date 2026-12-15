@@ -123,7 +123,13 @@ const CS = (() => {
     return `<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M18 48C18 22 32 10 52 10S84 24 84 48Z" fill="${hex}" stroke="${stroke}" stroke-width="1.5"/><path d="M52 10V48M36 14C32 24 31 36 32 48M68 14C72 24 73 36 72 48" stroke="${stroke}" stroke-width="1.2" fill="none"/><circle cx="52" cy="10" r="3" fill="${hex}" stroke="${stroke}"/><path d="M14 48H84C90 48 98 52 96 58 94 62 84 60 70 58H14Z" fill="${hex}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
   }
 
+  /* ---------- Staff session (demo: any login, shared by shop and admin) ---------- */
+  const staff = () => store.get('cs_staff', null);
+  const staffSignIn = (email) => store.set('cs_staff', email);
+  const staffSignOut = () => store.remove('cs_staff');
+
   return {
+    staff, staffSignIn, staffSignOut,
     SIZES, CAT_LABEL, BRANCHES, HOURS, PAY, PAY_LABEL, STATUSES, APP_STATUSES, LOW_STOCK,
     store, money, priceText, esc, emailOk, art,
     products, product, editProduct,
