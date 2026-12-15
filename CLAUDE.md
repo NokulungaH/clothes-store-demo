@@ -18,7 +18,8 @@ Demo notes: shared data (products, prices, branches, stock, statuses) lives in `
 (`price: null` shows "Price TBC"). `js/main.js` runs the shop; `admin.html` + `js/admin.js` is a demo
 staff dashboard (any login) for orders, stock per size, prices, show/hide products and model applications.
 Everything is front-end only (localStorage, per browser): no payments, no backend, no stored passwords,
-no photo uploads. Going live needs a real e-commerce back end with staff accounts and a South African
+no photo uploads. CSS/JS links carry `?v=N`: bump N in both HTML files on every change so browsers
+don't serve stale copies. `CS.orders()` normalises orders saved by older versions. Going live needs a real e-commerce back end with staff accounts and a South African
 payment gateway.
 
 ## Tech rules

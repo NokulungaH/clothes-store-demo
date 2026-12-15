@@ -100,7 +100,34 @@ const CS = (() => {
   function totalStock(p) { return SIZES[p.cat].reduce((n, sz) => n + stockOf(p.id, sz), 0); }
 
   /* ---------- Orders & applications ---------- */
-  const orders = () => store.get('cs_orders', []);
+  // Orders saved by the first version of the demo had no customer or item details:
+  // fill in safe defaults so they still show instead of breaking the page.
+  function normaliseOrder(o) {
+    if (!o || typeof o !== 'object' || !o.ref) return null;
+    const mode = o.mode === 'delivery' ? 'delivery' : 'pickup';
+    const lines = Array.isArray(o.lines) ? o.lines : [];
+    return {
+      ...o,
+      mode,
+      status: STATUSES[mode].includes(o.status) ? o.status : 'New',
+      pay: o.pay || (mode === 'pickup' ? 'counter-card' : 'card'),
+      paid: !!o.paid,
+      date: o.date || new Date().toISOString(),
+      customer: {
+        name: (o.customer && o.customer.name) || 'Customer (older demo order)',
+        phone: (o.customer && o.customer.phone) || '',
+        email: (o.customer && o.customer.email) || o.email || '',
+      },
+      lines,
+      legacy: !!o.legacy || !Array.isArray(o.lines),
+      legacyItems: o.legacyItems ?? (Array.isArray(o.lines) ? null : (Number(o.items) || null)),
+      total: o.total ?? null,
+    };
+  }
+  const orders = () => {
+    const raw = store.get('cs_orders', []);
+    return (Array.isArray(raw) ? raw : []).map(normaliseOrder).filter(Boolean);
+  };
   const saveOrders = (o) => store.set('cs_orders', o);
   const apps = () => store.get('cs_apps', []);
   const saveApps = (a) => store.set('cs_apps', a);

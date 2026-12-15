@@ -343,7 +343,7 @@ function renderAccount() {
   const mine = CS.orders().filter((o) => o.customer && o.customer.email === u.email);
   $('#acc-orders').innerHTML = mine.length
     ? mine.map((o) => {
-      const n = o.lines.reduce((s, l) => s + l.qty, 0);
+      const n = o.legacy ? (o.legacyItems || 0) : o.lines.reduce((s, l) => s + l.qty, 0);
       return `<li><strong>#${esc(o.ref)} · ${n} item${n === 1 ? '' : 's'}${o.total != null ? ` · ${money(o.total)}` : ''}</strong>
         ${o.mode === 'pickup' ? `Collect at ${esc(o.branch)}` : 'Delivery'} · ${new Date(o.date).toLocaleDateString('en-ZA')}
         · <span class="status ${statusClass(o.status)}">${esc(o.status)}</span></li>`;

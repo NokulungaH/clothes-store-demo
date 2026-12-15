@@ -13,7 +13,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
 }
 const fmtDate = (iso) => new Date(iso).toLocaleString('en-ZA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-const itemCount = (o) => o.lines.reduce((n, l) => n + l.qty, 0);
+const itemCount = (o) => (o.legacy ? (o.legacyItems || 0) : o.lines.reduce((n, l) => n + l.qty, 0));
 const isDone = (s) => s === 'Collected' || s === 'Delivered';
 const pillClass = (s) => ({
   New: 'pill-new', 'Being packed': 'pill-wip', 'Ready to collect': 'pill-ready', Shipped: 'pill-ready',
@@ -177,6 +177,7 @@ function renderOrders() {
         </div>
         <div class="oc-items">
           <h3 class="oc-h">Items (${itemCount(o)})</h3>
+          ${o.legacy ? '<p class="muted small">Item details weren&rsquo;t saved for orders placed in the first version of the demo.</p>' : ''}
           <ul>${o.lines.map((l) => `<li><span>${l.qty} × ${esc(l.name)} · ${esc(l.colour)} · ${esc(l.size)}</span><span>${l.price == null ? 'TBC' : money(l.price * l.qty)}</span></li>`).join('')}</ul>
           <p class="oc-total"><span>Total</span><strong>${o.total == null ? 'Price TBC' : money(o.total)}</strong></p>
         </div>
