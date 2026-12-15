@@ -1,74 +1,14 @@
 document.documentElement.classList.add('js');
 
-/* ==========================================================
-   DATA: placeholders for the store to replace.
-   Set `price` (in Rand) on each product once confirmed; until then
-   the site shows "Price TBC" and the cart total stays TBC.
-   ========================================================== */
-const PRODUCTS = [
-  { id: 'tee-essential-black', cat: 'tees', name: 'Essential Tee', colour: 'Black', hex: '#1c1c1c', price: null, badge: 'Core', desc: 'Everyday crew-neck tee. Fabric and fit details to be confirmed by the store.' },
-  { id: 'tee-essential-white', cat: 'tees', name: 'Essential Tee', colour: 'White', hex: '#f7f7f2', price: null, desc: 'Everyday crew-neck tee. Fabric and fit details to be confirmed by the store.' },
-  { id: 'tee-oversized-sand', cat: 'tees', name: 'Oversized Tee', colour: 'Sand', hex: '#cdb994', price: null, badge: 'New', desc: 'Relaxed, dropped-shoulder fit. Details to be confirmed by the store.' },
-  { id: 'tee-graphic-orange', cat: 'tees', name: 'Graphic Tee', colour: 'Burnt orange', hex: '#c2410c', price: null, desc: 'Printed graphic tee. Artwork shown here is a placeholder.' },
-  { id: 'ts-classic-black', cat: 'tracksuits', name: 'Classic Tracksuit', colour: 'Black', hex: '#202020', price: null, badge: 'Core', desc: 'Zip jacket and matching pants. Sold as a set. Details to be confirmed.' },
-  { id: 'ts-classic-grey', cat: 'tracksuits', name: 'Classic Tracksuit', colour: 'Heather grey', hex: '#9a9a96', price: null, desc: 'Zip jacket and matching pants. Sold as a set. Details to be confirmed.' },
-  { id: 'ts-tapered-olive', cat: 'tracksuits', name: 'Tapered Tracksuit', colour: 'Olive', hex: '#5b6236', price: null, badge: 'New', desc: 'Slimmer tapered leg. Details to be confirmed by the store.' },
-  { id: 'ts-fleece-navy', cat: 'tracksuits', name: 'Fleece Tracksuit', colour: 'Navy', hex: '#1f2a44', price: null, desc: 'Brushed fleece set for winter. Details to be confirmed.' },
-  { id: 'cap-dad-black', cat: 'caps', name: 'Dad Cap', colour: 'Black', hex: '#1c1c1c', price: null, desc: 'Curved peak, adjustable strap.' },
-  { id: 'cap-snapback-lime', cat: 'caps', name: 'Snapback', colour: 'Lime', hex: '#b9e02c', price: null, badge: 'New', desc: 'Flat peak, snap closure.' },
-  { id: 'cap-trucker-stone', cat: 'caps', name: 'Trucker Cap', colour: 'Stone', hex: '#d8d1c2', price: null, desc: 'Mesh back, foam front.' },
-  { id: 'cap-dad-orange', cat: 'caps', name: 'Dad Cap', colour: 'Burnt orange', hex: '#c2410c', price: null, desc: 'Curved peak, adjustable strap.' },
-];
-
-const SIZES = {
-  tees: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-  tracksuits: ['S', 'M', 'L', 'XL', 'XXL'],
-  caps: ['One size'],
-};
-const CAT_LABEL = { tees: 'T-shirt', tracksuits: 'Tracksuit', caps: 'Cap' };
-
-const BRANCHES = [
-  { id: 'b1', name: 'Branch 1', address: '[Shop number, Mall or street]<br>[Suburb, City]' },
-  { id: 'b2', name: 'Branch 2', address: '[Shop number, Mall or street]<br>[Suburb, City]' },
-  { id: 'b3', name: 'Branch 3', address: '[Shop number, Mall or street]<br>[Suburb, City]' },
-];
-const HOURS = [['Mon–Fri', '[00:00 – 00:00]'], ['Saturday', '[00:00 – 00:00]'], ['Sun & public hols', '[00:00 – 00:00]']];
-
-const PAY = {
-  pickup: [
-    { v: 'online', t: 'Pay online now', s: 'Card or instant EFT. Just collect.' },
-    { v: 'counter-card', t: 'Pay at the counter: card', s: 'Pay when you collect.' },
-    { v: 'counter-cash', t: 'Pay at the counter: cash', s: 'Pay when you collect.' },
-  ],
-  delivery: [
-    { v: 'card', t: 'Card', s: 'Visa, Mastercard' },
-    { v: 'eft', t: 'Instant EFT', s: 'Pay straight from your bank app' },
-    { v: 'qr', t: 'QR / mobile pay', s: 'Scan with your banking or wallet app' },
-  ],
-};
+/* Shop page. Catalogue, stock, orders and applications live in js/data.js (CS). */
+const {
+  SIZES, CAT_LABEL, BRANCHES, HOURS, PAY, LOW_STOCK,
+  store, money, priceText, esc, emailOk, art,
+} = CS;
 
 /* ---------- Helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const money = (n) => 'R' + n.toLocaleString('en-ZA', { minimumFractionDigits: 0 });
-const priceText = (p) => (p == null ? 'Price TBC' : money(p));
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const store = {
-  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } },
-};
-const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-
-function art(cat, hex) {
-  const stroke = 'rgba(0,0,0,.35)';
-  if (cat === 'tees') {
-    return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M35 12 50 18 65 12 88 24 80 42 70 38 70 90 30 90 30 38 20 42 12 24Z" fill="${hex}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/><path d="M42 14c2 5 14 5 16 0" fill="none" stroke="${stroke}" stroke-width="1.5"/></svg>`;
-  }
-  if (cat === 'tracksuits') {
-    return `<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M30 6 50 10 70 6 88 16 84 50 74 48 72 56 28 56 26 48 16 50 12 16Z" fill="${hex}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/><path d="M50 10V56" stroke="${stroke}" stroke-width="1.5"/><path d="M14 18 18 48M86 18 82 48" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><path d="M30 60H70L72 106H55L50 74 45 106H28Z" fill="${hex}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/><path d="M33 62 31 104M67 62 69 104" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/></svg>`;
-  }
-  return `<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M18 48C18 22 32 10 52 10S84 24 84 48Z" fill="${hex}" stroke="${stroke}" stroke-width="1.5"/><path d="M52 10V48M36 14C32 24 31 36 32 48M68 14C72 24 73 36 72 48" stroke="${stroke}" stroke-width="1.2" fill="none"/><circle cx="52" cy="10" r="3" fill="${hex}" stroke="${stroke}"/><path d="M14 48H84C90 48 98 52 96 58 94 62 84 60 70 58H14Z" fill="${hex}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
-}
 
 let toastTimer;
 function toast(msg) {
@@ -87,7 +27,6 @@ $$('dialog').forEach((d) => {
   d.addEventListener('close', () => {
     if (!$$('dialog').some((x) => x.open)) document.body.classList.remove('no-scroll');
   });
-  // Click on backdrop closes
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
 });
 
@@ -119,12 +58,15 @@ $$('.cat-art').forEach((el) => {
 
 /* ---------- Shop ---------- */
 const grid = $('#product-grid');
-function renderProducts(filter = 'all') {
-  const list = PRODUCTS.filter((p) => filter === 'all' || p.cat === filter);
-  grid.innerHTML = list.map((p) => `
-    <li class="product">
+let currentFilter = 'all';
+function renderProducts() {
+  const list = CS.products().filter((p) => currentFilter === 'all' || p.cat === currentFilter);
+  grid.innerHTML = list.map((p) => {
+    const soldOut = CS.totalStock(p) === 0;
+    return `
+    <li class="product${soldOut ? ' is-sold-out' : ''}">
       <div class="product-art">
-        ${p.badge ? `<span class="product-badge">${esc(p.badge)}</span>` : ''}
+        ${soldOut ? '<span class="product-badge badge-out">Sold out</span>' : p.badge ? `<span class="product-badge">${esc(p.badge)}</span>` : ''}
         ${art(p.cat, p.hex)}
         <span class="ph-label">Photo placeholder</span>
       </div>
@@ -134,19 +76,22 @@ function renderProducts(filter = 'all') {
           <span>${esc(p.colour)}</span>
           <span class="${p.price == null ? 'price-tbc' : 'price'}">${priceText(p.price)}</span>
         </div>
-        <button class="btn" type="button" data-view="${p.id}" aria-label="Choose size: ${esc(p.name)}, ${esc(p.colour)}">Choose size</button>
+        <button class="btn" type="button" data-view="${p.id}" ${soldOut ? 'disabled' : ''}
+          aria-label="${soldOut ? 'Sold out' : 'Choose size'}: ${esc(p.name)}, ${esc(p.colour)}">${soldOut ? 'Sold out' : 'Choose size'}</button>
       </div>
-    </li>`).join('');
+    </li>`;
+  }).join('') || '<li class="muted">Nothing in this category right now.</li>';
 }
 renderProducts();
 
 function setFilter(f) {
+  currentFilter = f;
   $$('.chip').forEach((c) => {
     const on = c.dataset.filter === f;
     c.classList.toggle('is-active', on);
     c.setAttribute('aria-pressed', String(on));
   });
-  renderProducts(f);
+  renderProducts();
 }
 $('.filters').addEventListener('click', (e) => {
   const b = e.target.closest('.chip');
@@ -157,18 +102,25 @@ $$('[data-jump]').forEach((a) => a.addEventListener('click', () => setFilter(a.d
 /* ---------- Product modal ---------- */
 const pm = $('#product-modal');
 let current = null;
+const inCart = (id, size) => (cart.find((l) => l.id === id && l.size === size) || { qty: 0 }).qty;
+
 grid.addEventListener('click', (e) => {
   const b = e.target.closest('[data-view]');
   if (!b) return;
-  current = PRODUCTS.find((p) => p.id === b.dataset.view);
+  current = CS.product(b.dataset.view);
   $('#pm-art').innerHTML = art(current.cat, current.hex);
   $('#pm-cat').textContent = CAT_LABEL[current.cat];
   $('#pm-title').textContent = `${current.name} – ${current.colour}`;
   $('#pm-price').textContent = priceText(current.price);
   $('#pm-desc').textContent = current.desc;
   const sizes = SIZES[current.cat];
-  $('#pm-sizes').innerHTML = sizes.map((s, i) => `
-    <label class="size-opt"><input type="radio" name="pm-size" value="${s}" ${sizes.length === 1 && i === 0 ? 'checked' : ''}><span>${s}</span></label>`).join('');
+  $('#pm-sizes').innerHTML = sizes.map((s) => {
+    const left = CS.stockOf(current.id, s);
+    const out = left === 0;
+    const only = sizes.length === 1 && !out;
+    return `<label class="size-opt${out ? ' is-out' : ''}"><input type="radio" name="pm-size" value="${s}" ${out ? 'disabled' : ''} ${only ? 'checked' : ''}>
+      <span>${s}${out ? '<small>Sold out</small>' : left <= LOW_STOCK ? `<small>${left} left</small>` : ''}</span></label>`;
+  }).join('');
   $('#pm-qty').value = 1;
   $('#pm-error').textContent = '';
   openDialog(pm);
@@ -176,10 +128,13 @@ grid.addEventListener('click', (e) => {
 $('#pm-add').addEventListener('click', () => {
   const size = $('input[name="pm-size"]:checked', pm);
   if (!size) { $('#pm-error').textContent = 'Please choose a size.'; return; }
-  const qty = Math.min(10, Math.max(1, parseInt($('#pm-qty').value, 10) || 1));
+  const want = Math.min(10, Math.max(1, parseInt($('#pm-qty').value, 10) || 1));
+  const room = CS.stockOf(current.id, size.value) - inCart(current.id, size.value);
+  if (room <= 0) { $('#pm-error').textContent = 'You already have all the stock of this size in your cart.'; return; }
+  const qty = Math.min(want, room);
   addToCart(current.id, size.value, qty);
   pm.close();
-  toast(`Added ${current.name} (${size.value}) to cart`);
+  toast(qty < want ? `Only ${qty} more available: added to cart` : `Added ${current.name} (${size.value}) to cart`);
 });
 
 /* ---------- Cart ---------- */
@@ -196,19 +151,19 @@ function addToCart(id, size, qty) {
 function cartTotals() {
   let total = 0; let tbc = false; let count = 0;
   cart.forEach((l) => {
-    const p = PRODUCTS.find((x) => x.id === l.id);
+    const p = CS.product(l.id);
     count += l.qty;
     if (!p || p.price == null) tbc = true; else total += p.price * l.qty;
   });
-  return { total, tbc, count, label: tbc ? 'Price TBC' : money(total) };
+  return { total: tbc ? null : total, count, label: tbc ? 'Price TBC' : money(total) };
 }
 function renderCart() {
+  cart = cart.filter((l) => CS.product(l.id));
   const { count, label } = cartTotals();
   const c = $('#cart-count');
   c.textContent = count;
   c.setAttribute('aria-label', `${count} item${count === 1 ? '' : 's'} in cart`);
   $('#cart-subtotal').textContent = label;
-  $('#checkout-btn').disabled = !cart.length;
   $('#checkout-btn').hidden = !cart.length;
   const body = $('#cart-items');
   if (!cart.length) {
@@ -216,17 +171,18 @@ function renderCart() {
     return;
   }
   body.innerHTML = cart.map((l, i) => {
-    const p = PRODUCTS.find((x) => x.id === l.id);
-    if (!p) return '';
+    const p = CS.product(l.id);
+    const left = CS.stockOf(l.id, l.size);
     return `<div class="cart-line">
       <div class="cart-thumb">${art(p.cat, p.hex)}</div>
       <div>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.colour)} · ${esc(l.size)}</p>
+        ${l.qty > left ? `<p class="stock-warn">Only ${left} left in stock</p>` : ''}
         <div class="qty-ctrl">
           <button type="button" data-dec="${i}" aria-label="Decrease quantity">−</button>
           <span aria-live="polite">${l.qty}</span>
-          <button type="button" data-inc="${i}" aria-label="Increase quantity">+</button>
+          <button type="button" data-inc="${i}" aria-label="Increase quantity" ${l.qty >= Math.min(10, left) ? 'disabled' : ''}>+</button>
         </div>
       </div>
       <div class="line-right">
@@ -239,11 +195,11 @@ function renderCart() {
 renderCart();
 
 const drawer = $('#cart-drawer');
-$('#cart-btn').addEventListener('click', () => openDialog(drawer));
+$('#cart-btn').addEventListener('click', () => { renderCart(); openDialog(drawer); });
 $('#cart-items').addEventListener('click', (e) => {
   const t = e.target;
   if (t.closest('[data-close-cart]')) { drawer.close(); return; }
-  if (t.dataset.inc) cart[t.dataset.inc].qty = Math.min(10, cart[t.dataset.inc].qty + 1);
+  if (t.dataset.inc) { const l = cart[t.dataset.inc]; l.qty = Math.min(10, CS.stockOf(l.id, l.size), l.qty + 1); }
   else if (t.dataset.dec) { const l = cart[t.dataset.dec]; l.qty -= 1; if (l.qty < 1) cart.splice(t.dataset.dec, 1); }
   else if (t.dataset.remove) cart.splice(t.dataset.remove, 1);
   else return;
@@ -266,7 +222,7 @@ function renderSummary() {
   const { label } = cartTotals();
   const mode = coForm.fulfil.value;
   const items = cart.map((l) => {
-    const p = PRODUCTS.find((x) => x.id === l.id);
+    const p = CS.product(l.id);
     return `<li><span>${l.qty} × ${esc(p.name)} (${esc(p.colour)}, ${esc(l.size)})</span><span>${p.price == null ? 'TBC' : money(p.price * l.qty)}</span></li>`;
   }).join('');
   $('#co-summary').innerHTML = `<ul>${items}<li><span>${mode === 'pickup' ? 'Collection' : 'Delivery fee'}</span><span>${mode === 'pickup' ? 'Free' : 'TBC'}</span></li></ul>
@@ -290,8 +246,8 @@ $('#checkout-btn').addEventListener('click', () => {
   openDialog(co);
 });
 
-function markInvalid(fields) {
-  $$('[aria-invalid]', coForm).forEach((f) => f.removeAttribute('aria-invalid'));
+function markInvalid(form, fields) {
+  $$('[aria-invalid]', form).forEach((f) => f.removeAttribute('aria-invalid'));
   fields.forEach((f) => f.setAttribute('aria-invalid', 'true'));
   if (fields[0]) fields[0].focus();
 }
@@ -305,37 +261,58 @@ coForm.addEventListener('submit', (e) => {
   if (!emailOk(f.email.value.trim())) bad.push(f.email);
   if (mode === 'pickup' && !f.branch.value) bad.push(f.branch);
   if (mode === 'delivery') ['street', 'city', 'postcode'].forEach((n) => { if (!f[n].value.trim()) bad.push(f[n]); });
-  markInvalid(bad);
+  markInvalid(f, bad);
   if (bad.length) { $('#co-error').textContent = 'Please fill in the highlighted fields.'; return; }
+
+  // Stock check (stock may have changed since the item went in the cart)
+  const short = cart.find((l) => l.qty > CS.stockOf(l.id, l.size));
+  if (short) {
+    const p = CS.product(short.id);
+    $('#co-error').textContent = `Sorry, only ${CS.stockOf(short.id, short.size)} × ${p.name} (${short.size}) left. Please update your cart.`;
+    return;
+  }
   $('#co-error').textContent = '';
 
-  const ref = 'A' + Math.floor(1000 + Math.random() * 9000);
   const pay = f.pay.value;
   const branch = BRANCHES.find((b) => b.id === f.branch.value);
+  const { total } = cartTotals();
   const order = {
-    ref, mode, pay, email: f.email.value.trim().toLowerCase(), date: new Date().toISOString(),
-    items: cart.reduce((n, l) => n + l.qty, 0), branch: branch ? branch.name : null,
+    ref: CS.newRef('A'),
+    date: new Date().toISOString(),
+    status: 'New',
+    mode, pay,
+    paid: !pay.startsWith('counter'),
+    customer: { name: f.name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim().toLowerCase() },
+    branch: mode === 'pickup' && branch ? branch.name : null,
+    address: mode === 'delivery' ? `${f.street.value.trim()}, ${f.city.value.trim()}, ${f.postcode.value.trim()}` : null,
+    lines: cart.map((l) => {
+      const p = CS.product(l.id);
+      return { id: l.id, name: p.name, colour: p.colour, size: l.size, qty: l.qty, price: p.price };
+    }),
+    total,
   };
-  const orders = store.get('cs_orders', []);
-  orders.unshift(order);
-  store.set('cs_orders', orders);
+  cart.forEach((l) => CS.setStock(l.id, l.size, CS.stockOf(l.id, l.size) - l.qty));
+  CS.saveOrders([order, ...CS.orders()]);
   cart = []; saveCart();
+  renderProducts();
 
-  const payLine = pay.startsWith('counter')
+  const payLine = !order.paid
     ? `Pay at the counter (${pay === 'counter-cash' ? 'cash' : 'card'}) when you collect.`
     : 'In the live site you would now be sent to the secure payment page.';
   const where = mode === 'pickup'
     ? `We'll let you know when it's ready to collect at <strong>${esc(order.branch)}</strong>. Bring your order number.`
-    : `We'll email tracking details to <strong>${esc(order.email)}</strong> once it ships.`;
+    : `We'll email tracking details to <strong>${esc(order.customer.email)}</strong> once it ships.`;
   const done = $('#co-done');
-  done.innerHTML = `<p class="eyebrow">Order received (demo)</p><span class="ref">#${ref}</span>
+  done.innerHTML = `<p class="eyebrow">Order received (demo)</p><span class="ref">#${order.ref}</span>
     <p>${where}</p><p class="muted">${payLine}</p>
+    <p class="muted small">Track it any time under <strong>Sign in / your account</strong> using this email.</p>
     <p class="form-note">Demo only: no payment was taken and nothing was sent.</p>
     <button class="btn" type="button" id="co-close">Keep shopping</button>`;
   coForm.hidden = true;
   done.hidden = false;
   done.focus();
   $('#co-close').addEventListener('click', () => co.close());
+  renderAccount();
 });
 
 /* ---------- Branches ---------- */
@@ -354,6 +331,7 @@ $('#branch-list').innerHTML = BRANCHES.map((b) => `
 
 /* ---------- Accounts (demo: stored in this browser, no passwords kept) ---------- */
 const acc = $('#account-modal');
+const statusClass = (s) => (s === 'Ready to collect' || s === 'Shipped' ? 'status-ready' : s === 'Cancelled' ? 'status-cancel' : '');
 function renderAccount() {
   const u = store.get('cs_user', null);
   $('#account-label').textContent = u ? u.name.split(' ')[0] : 'Sign in';
@@ -362,12 +340,15 @@ function renderAccount() {
   if (!u) return;
   $('#acc-hello').textContent = `Hi, ${u.name.split(' ')[0]}`;
   $('#acc-email').textContent = u.email;
-  const mine = store.get('cs_orders', []).filter((o) => o.email === u.email);
+  const mine = CS.orders().filter((o) => o.customer && o.customer.email === u.email);
   $('#acc-orders').innerHTML = mine.length
-    ? mine.map((o) => `<li><strong>#${esc(o.ref)} · ${o.items} item${o.items === 1 ? '' : 's'}</strong>
+    ? mine.map((o) => {
+      const n = o.lines.reduce((s, l) => s + l.qty, 0);
+      return `<li><strong>#${esc(o.ref)} · ${n} item${n === 1 ? '' : 's'}${o.total != null ? ` · ${money(o.total)}` : ''}</strong>
         ${o.mode === 'pickup' ? `Collect at ${esc(o.branch)}` : 'Delivery'} · ${new Date(o.date).toLocaleDateString('en-ZA')}
-        · <span class="status ${o.mode === 'pickup' ? 'status-ready' : ''}">${o.mode === 'pickup' ? 'Being packed' : 'Processing'}</span></li>`).join('')
-    : '<li class="muted">No orders yet.</li>';
+        · <span class="status ${statusClass(o.status)}">${esc(o.status)}</span></li>`;
+    }).join('')
+    : '<li class="muted">No orders yet. Orders placed with this email show up here.</li>';
 }
 renderAccount();
 
@@ -432,7 +413,7 @@ $('#panel-register').addEventListener('submit', (e) => {
   signIn(name, email);
 });
 $('#sign-out').addEventListener('click', () => {
-  localStorage.removeItem('cs_user');
+  store.remove('cs_user');
   renderAccount();
   acc.close();
   toast('Signed out');
@@ -453,17 +434,35 @@ mf.addEventListener('submit', (e) => {
   if (!(age >= 16)) bad.push(mf.age);
   if (!emailOk(mf.email.value.trim())) bad.push(mf.email);
   if (!mf.phone.value.trim()) bad.push(mf.phone);
-  $$('[aria-invalid]', mf).forEach((f) => f.removeAttribute('aria-invalid'));
-  bad.forEach((f) => f.setAttribute('aria-invalid', 'true'));
-  if (bad.length) { err.textContent = age < 16 ? 'Applicants must be 16 or older.' : 'Please fill in the highlighted fields.'; bad[0].focus(); return; }
+  markInvalid(mf, bad);
+  if (bad.length) { err.textContent = age < 16 ? 'Applicants must be 16 or older.' : 'Please fill in the highlighted fields.'; return; }
   if (age < 18 && !mf.guardian.checked) { err.textContent = 'Applicants under 18 need a parent or guardian to agree.'; mf.guardian.focus(); return; }
   if (!mf.consent.checked) { err.textContent = 'Please tick the consent box.'; mf.consent.focus(); return; }
   err.textContent = '';
+
+  // Photos are not uploaded in the demo: only their count is kept.
+  CS.saveApps([{
+    ref: CS.newRef('M'),
+    date: new Date().toISOString(),
+    status: 'New',
+    name: mf.name.value.trim(), age,
+    email: mf.email.value.trim().toLowerCase(), phone: mf.phone.value.trim(),
+    height: mf.height.value, size: mf.size.value, social: mf.social.value.trim(),
+    about: mf.about.value.trim(), photos: mf.photos.files.length,
+    guardian: age < 18,
+  }, ...CS.apps()]);
+
   const first = esc(mf.name.value.trim().split(' ')[0]);
   mf.innerHTML = `<div class="form-success" tabindex="-1"><p class="eyebrow">Application received (demo)</p>
     <h3>Thanks, ${first}!</h3><p>The team reviews applications before each shoot and will contact you if there's a match.</p>
-    <p class="form-note">Demo form: nothing was sent or uploaded.</p></div>`;
+    <p class="form-note">Demo form: photos are not uploaded and nothing is sent.</p></div>`;
   $('.form-success', mf).focus();
+});
+
+/* ---------- Stay in step with the admin page (open in another tab) ---------- */
+window.addEventListener('storage', (e) => {
+  if (['cs_catalog', 'cs_stock'].includes(e.key)) { renderProducts(); renderCart(); }
+  if (e.key === 'cs_orders' || e.key === 'cs_user') renderAccount();
 });
 
 /* ---------- Reveal-on-scroll ---------- */
