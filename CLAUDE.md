@@ -6,13 +6,17 @@ before making changes.
 
 ## Project facts (fill these in for each prospect)
 
-- **Business name:** TODO
-- **Industry / what they do:** TODO
-- **Location / service area:** TODO
-- **Phone / email to display:** TODO (use the business's public details only)
-- **Brand colors:** TODO (hex values; otherwise derive a palette from their logo or storefront)
-- **Tone:** TODO (e.g. warm and local, premium, playful, no-nonsense)
-- **Key goal of the site:** TODO (e.g. get calls, book appointments, show menu)
+- **Business name:** Not given yet. Placeholder wordmark "STORE/NAME" (logo, title, footer, favicon "S").
+- **Industry / what they do:** Clothing store: t-shirts, tracksuits and caps. Online orders (delivery) and order-ahead in-store pickup.
+- **Location / service area:** Not given. Three placeholder branches in `js/main.js` (`BRANCHES`, `HOURS`).
+- **Phone / email to display:** Placeholders: 000 000 0000 (`tel:+27000000000`) and hello@example.com.
+- **Brand colors:** None supplied. Streetwear palette: ink #121212, bone #f4f2ec, burnt orange #c2410c, acid lime #d6ff3d.
+- **Tone:** Bold, young, streetwear. Anton headings, Space Grotesk body.
+- **Key goal of the site:** Browse the range, order online or for pickup with payment options, buyer accounts, model applications.
+
+Demo notes: products and prices live in `PRODUCTS` in `js/main.js` (`price: null` shows "Price TBC").
+Cart, checkout, accounts and the model form are front-end only (localStorage): no payments, no backend,
+no stored passwords. Going live needs a real e-commerce backend and a South African payment gateway.
 
 ## Tech rules
 
