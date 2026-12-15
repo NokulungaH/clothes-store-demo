@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business Name | Tagline</title>
-  <meta name="description" content="One-sentence description of the business and where it serves.">
+  <title>Store Name | T-shirts, Tracksuits &amp; Caps</title>
+  <meta name="description" content="Shop t-shirts, tracksuits and caps online, or order ahead and collect in store. Concept site.">
 
   <!-- DEMO ONLY: keeps the concept site out of search engines. Remove when going live. -->
   <meta name="robots" content="noindex, nofollow">
 
-  <meta property="og:title" content="Business Name">
-  <meta property="og:description" content="One-sentence description of the business.">
+  <meta property="og:title" content="Store Name | T-shirts, Tracksuits &amp; Caps">
+  <meta property="og:description" content="Shop online or order ahead and collect in store. T-shirts, tracksuits and caps.">
   <meta property="og:type" content="website">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -26,27 +26,38 @@
 
   <!-- DEMO ONLY: remove when the client signs -->
   <div class="demo-banner" role="note">
-    Concept preview designed for Business Name. Not the official site.
+    Concept preview for a clothing store. Store name, prices, branches and contact details are placeholders. No real orders or payments.
   </div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="Business Name home">Business&nbsp;Name</a>
-
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
+      <a class="logo" href="#top" aria-label="Store Name home">STORE<span>/</span>NAME</a>
 
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#gallery">Work</a></li>
-          <li><a href="#visit">Visit</a></li>
-          <li><a class="btn btn-small" href="#contact">Get in touch</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#how">How to order</a></li>
+          <li><a href="#branches">Branches</a></li>
+          <li><a href="#models">Model for us</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="account-btn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          <span class="icon-btn-label" id="account-label">Sign in</span>
+        </button>
+        <button class="icon-btn" id="cart-btn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+          <span class="icon-btn-label">Cart</span>
+          <span class="cart-count" id="cart-count" aria-label="0 items in cart">0</span>
+        </button>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -55,123 +66,189 @@
     <section class="hero" id="top">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="eyebrow">City, Region</p>
-          <h1>A clear promise about what this business does best.</h1>
-          <p class="lead">One or two sentences that say who it's for and why they should choose it.</p>
+          <p class="eyebrow eyebrow-light">Tees &middot; Tracksuits &middot; Caps</p>
+          <h1>Fresh fits.<br><span class="accent">Your way.</span></h1>
+          <p class="lead">Shop the range online and get it delivered, or order ahead and collect from your nearest branch. Pay online or pay when you collect.</p>
           <div class="hero-actions">
-            <a class="btn" href="#contact">Primary action</a>
-            <a class="btn btn-ghost" href="#services">See services</a>
+            <a class="btn" href="#shop">Shop now</a>
+            <a class="btn btn-ghost-light" href="#how">How ordering works</a>
           </div>
         </div>
         <div class="hero-media">
-          <div class="placeholder-img" role="img" aria-label="Hero image placeholder">Hero image</div>
+          <div class="placeholder-img placeholder-dark hero-img" role="img" aria-label="Hero photo placeholder: models wearing the range">Campaign photo</div>
+          <div class="hero-tag" aria-hidden="true">New drop</div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>T-SHIRTS</span><span>&#9733;</span><span>TRACKSUITS</span><span>&#9733;</span><span>CAPS</span><span>&#9733;</span><span>ORDER ONLINE</span><span>&#9733;</span><span>COLLECT IN STORE</span><span>&#9733;</span>
+          <span>T-SHIRTS</span><span>&#9733;</span><span>TRACKSUITS</span><span>&#9733;</span><span>CAPS</span><span>&#9733;</span><span>ORDER ONLINE</span><span>&#9733;</span><span>COLLECT IN STORE</span><span>&#9733;</span>
         </div>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="section" id="services">
+    <!-- CATEGORIES -->
+    <section class="section section-tight" aria-labelledby="cat-title">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">What we do</p>
-          <h2>Services</h2>
-        </div>
-        <ul class="card-grid">
-          <li class="card reveal">
-            <h3>Service one</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-          <li class="card reveal">
-            <h3>Service two</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-          <li class="card reveal">
-            <h3>Service three</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
+        <h2 id="cat-title" class="visually-hidden">Shop by category</h2>
+        <ul class="cat-grid">
+          <li><a class="cat-card" href="#shop" data-jump="tees"><span class="cat-art" data-art="tee"></span><span class="cat-name">T-shirts</span><span class="cat-arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a class="cat-card" href="#shop" data-jump="tracksuits"><span class="cat-art" data-art="tracksuit"></span><span class="cat-name">Tracksuits</span><span class="cat-arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a class="cat-card" href="#shop" data-jump="caps"><span class="cat-art" data-art="cap"></span><span class="cat-name">Caps</span><span class="cat-arrow" aria-hidden="true">&rarr;</span></a></li>
         </ul>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="section section-alt" id="about">
-      <div class="container split">
-        <div class="placeholder-img reveal" role="img" aria-label="About image placeholder">About image</div>
-        <div class="reveal">
-          <p class="eyebrow">Our story</p>
-          <h2>About Business Name</h2>
-          <p>Use real, public information about the business: how it started, what makes it different, who runs it. Don't invent details.</p>
-          <p>A second short paragraph on values, approach or community.</p>
+    <!-- SHOP -->
+    <section class="section section-alt" id="shop">
+      <div class="container">
+        <div class="section-head shop-head">
+          <div>
+            <p class="eyebrow">The range</p>
+            <h2>Shop</h2>
+            <p class="muted small">Sample range for the concept. Product names, photos and prices are placeholders for the store to confirm.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter by category">
+            <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="tees" aria-pressed="false">T-shirts</button>
+            <button type="button" class="chip" data-filter="tracksuits" aria-pressed="false">Tracksuits</button>
+            <button type="button" class="chip" data-filter="caps" aria-pressed="false">Caps</button>
+          </div>
         </div>
+        <ul class="product-grid" id="product-grid" aria-live="polite"></ul>
       </div>
     </section>
 
-    <!-- GALLERY -->
-    <section class="section" id="gallery">
+    <!-- HOW TO ORDER -->
+    <section class="section" id="how">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Recent work</p>
-          <h2>Gallery</h2>
+          <p class="eyebrow">Two ways to shop</p>
+          <h2>Order your way</h2>
         </div>
-        <div class="gallery">
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
+        <div class="how-grid">
+          <article class="how-card reveal">
+            <span class="how-badge">01</span>
+            <h3>Order online, delivered</h3>
+            <ol class="steps">
+              <li>Add items to your cart and choose <strong>Delivery</strong>.</li>
+              <li>Enter your delivery address.</li>
+              <li>Pay securely online by card or instant EFT.</li>
+              <li>Track the order from your account.</li>
+            </ol>
+            <p class="pay-row"><span class="pill">Card</span><span class="pill">Instant EFT</span><span class="pill">QR / mobile pay</span></p>
+          </article>
+          <article class="how-card how-card-dark reveal">
+            <span class="how-badge">02</span>
+            <h3>Order ahead, collect in store</h3>
+            <ol class="steps">
+              <li>Add items and choose <strong>Collect in store</strong>.</li>
+              <li>Pick your branch.</li>
+              <li>Pay online now, or pay at the counter when you collect.</li>
+              <li>We message you when it's ready. Bring your order number.</li>
+            </ol>
+            <p class="pay-row"><span class="pill">Pay online</span><span class="pill">Card at counter</span><span class="pill">Cash at counter</span></p>
+          </article>
         </div>
+        <p class="muted small center">Payment options are placeholders. The live site would connect to a South African payment provider chosen with the store.</p>
       </div>
     </section>
 
-    <!-- REVIEWS: real, public reviews only -->
-    <section class="section section-alt" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Kind words</p>
-          <h2>What customers say</h2>
-        </div>
-        <div class="card-grid">
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISIT -->
-    <section class="section" id="visit">
+    <!-- ACCOUNTS -->
+    <section class="section section-alt" id="account">
       <div class="container split">
         <div class="reveal">
-          <p class="eyebrow">Find us</p>
-          <h2>Visit</h2>
-          <address>
-            123 Street Name<br>
-            City, Postcode
-          </address>
-          <table class="hours">
-            <caption class="visually-hidden">Opening hours</caption>
-            <tbody>
-              <tr><th scope="row">Mon–Fri</th><td>9:00 – 17:00</td></tr>
-              <tr><th scope="row">Saturday</th><td>10:00 – 14:00</td></tr>
-              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
-            </tbody>
-          </table>
+          <p class="eyebrow">Your account</p>
+          <h2>Shop faster with an account</h2>
+          <ul class="ticks">
+            <li>Save your details and favourite branch</li>
+            <li>See all your orders and pickup numbers in one place</li>
+            <li>Get first look at new drops</li>
+          </ul>
+          <div class="hero-actions">
+            <button class="btn" type="button" data-open-account="register">Create account</button>
+            <button class="btn btn-ghost" type="button" data-open-account="signin">Sign in</button>
+          </div>
         </div>
-        <div class="placeholder-img map reveal" role="img" aria-label="Map placeholder">Map</div>
+        <div class="account-preview reveal" aria-hidden="true">
+          <div class="ap-head"><span class="ap-avatar"></span><span><strong>Hi, Thandi</strong><br><small>Example account</small></span></div>
+          <div class="ap-row"><span>Order #A1042</span><span class="status status-ready">Ready to collect</span></div>
+          <div class="ap-row"><span>Order #A0987</span><span class="status">Delivered</span></div>
+          <div class="ap-row"><span>Favourite branch</span><span>Branch 1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANCHES -->
+    <section class="section" id="branches">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Collect in store</p>
+          <h2>Our branches</h2>
+          <p class="muted">Branch names, addresses and hours are placeholders until the store confirms them.</p>
+        </div>
+        <ul class="branch-grid" id="branch-list"></ul>
+      </div>
+    </section>
+
+    <!-- MODELS -->
+    <section class="section section-dark" id="models">
+      <div class="container split split-top">
+        <div>
+          <p class="eyebrow eyebrow-light">Casting call</p>
+          <h2>Model for us</h2>
+          <p class="lead">We shoot every drop with real people. Think you've got the look? Send us your details and a few photos.</p>
+          <ul class="ticks ticks-light">
+            <li>All sizes, all styles welcome</li>
+            <li>18+, or 16–17 with a parent or guardian's consent</li>
+            <li>No experience needed</li>
+          </ul>
+        </div>
+        <form class="form-card" id="model-form" novalidate>
+          <div class="form-row two">
+            <label>Full name<input name="name" autocomplete="name" required></label>
+            <label>Age<input name="age" type="number" min="16" max="99" inputmode="numeric" required></label>
+          </div>
+          <div class="form-row two">
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          </div>
+          <div class="form-row two">
+            <label>Height (cm)<input name="height" type="number" min="100" max="230" inputmode="numeric"></label>
+            <label>Clothing size
+              <select name="size">
+                <option value="">Choose</option>
+                <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL+</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Instagram or TikTok (optional)<input name="social" placeholder="@yourhandle"></label>
+          </div>
+          <div class="form-row">
+            <label>Photos (2–4: one face, one full length)<input name="photos" type="file" accept="image/*" multiple></label>
+          </div>
+          <div class="form-row">
+            <label>Tell us a bit about yourself<textarea name="about" rows="3"></textarea></label>
+          </div>
+          <div class="form-row guardian" hidden>
+            <label class="check"><input type="checkbox" name="guardian"> A parent or guardian has agreed to this application</label>
+          </div>
+          <label class="check"><input type="checkbox" name="consent" required> I agree that the store can keep my details to consider me for shoots (POPIA).</label>
+          <p class="form-error" id="model-error" role="alert"></p>
+          <button class="btn btn-accent" type="submit">Send application</button>
+          <p class="form-note">Demo form: nothing is sent or uploaded.</p>
+        </form>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section cta" id="contact">
       <div class="container cta-inner reveal">
-        <h2>Ready to get started?</h2>
-        <p>Call or email and we'll get back to you within one working day.</p>
+        <h2>Questions about an order?</h2>
+        <p>Call, email or message us. Placeholder details until the store confirms them.</p>
         <div class="hero-actions">
-          <a class="btn btn-light" href="tel:+10000000000">Call 000 000 0000</a>
+          <a class="btn btn-accent" href="tel:+27000000000">Call 000 000 0000</a>
           <a class="btn btn-ghost-light" href="mailto:hello@example.com">hello@example.com</a>
         </div>
       </div>
@@ -179,11 +256,149 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Business Name</p>
-      <p class="muted">Concept site by Your Name</p>
+    <div class="container footer-grid">
+      <div>
+        <p class="logo logo-light">STORE<span>/</span>NAME</p>
+        <p class="muted">T-shirts, tracksuits and caps. Online and in store.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#how">How to order</a></li>
+          <li><a href="#branches">Branches</a></li>
+          <li><a href="#models">Model for us</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p>[Street address placeholder]<br>
+          <a href="tel:+27000000000">000 000 0000</a><br>
+          <a href="mailto:hello@example.com">hello@example.com</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Store Name</p>
+      <p class="muted">Concept site by NokulungaH</p>
     </div>
   </footer>
+
+  <!-- PRODUCT QUICK VIEW -->
+  <dialog class="modal" id="product-modal" aria-labelledby="pm-title">
+    <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close">&times;</button></form>
+    <div class="pm-body">
+      <div class="pm-art" id="pm-art"></div>
+      <div>
+        <p class="eyebrow" id="pm-cat"></p>
+        <h2 id="pm-title"></h2>
+        <p class="pm-price" id="pm-price"></p>
+        <p class="muted" id="pm-desc"></p>
+        <fieldset class="sizes">
+          <legend>Size</legend>
+          <div id="pm-sizes" class="size-row"></div>
+        </fieldset>
+        <label class="qty-label">Quantity
+          <input type="number" id="pm-qty" min="1" max="10" value="1" inputmode="numeric">
+        </label>
+        <p class="form-error" id="pm-error" role="alert"></p>
+        <button class="btn btn-block" id="pm-add" type="button">Add to cart</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- CART DRAWER -->
+  <dialog class="drawer" id="cart-drawer" aria-labelledby="cart-title">
+    <div class="drawer-head">
+      <h2 id="cart-title">Your cart</h2>
+      <form method="dialog"><button class="modal-close" aria-label="Close cart">&times;</button></form>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot">
+      <p class="total-row"><span>Subtotal</span><strong id="cart-subtotal">R0</strong></p>
+      <button class="btn btn-block" id="checkout-btn" type="button">Checkout</button>
+    </div>
+  </dialog>
+
+  <!-- CHECKOUT -->
+  <dialog class="modal modal-wide" id="checkout-modal" aria-labelledby="co-title">
+    <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close checkout">&times;</button></form>
+    <form id="checkout-form" novalidate>
+      <h2 id="co-title">Checkout</h2>
+
+      <fieldset class="choice-group">
+        <legend>How do you want your order?</legend>
+        <label class="choice"><input type="radio" name="fulfil" value="pickup" checked><span><strong>Collect in store</strong><small>Order ahead, pick up at a branch</small></span></label>
+        <label class="choice"><input type="radio" name="fulfil" value="delivery"><span><strong>Delivery</strong><small>Sent to your door</small></span></label>
+      </fieldset>
+
+      <div class="form-row two">
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <div class="form-row">
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+
+      <div data-show="pickup">
+        <div class="form-row">
+          <label>Collection branch<select name="branch" id="co-branch" required></select></label>
+        </div>
+      </div>
+      <div data-show="delivery" hidden>
+        <div class="form-row">
+          <label>Street address<input name="street" autocomplete="street-address"></label>
+        </div>
+        <div class="form-row two">
+          <label>Suburb / City<input name="city" autocomplete="address-level2"></label>
+          <label>Postal code<input name="postcode" autocomplete="postal-code" inputmode="numeric"></label>
+        </div>
+      </div>
+
+      <fieldset class="choice-group" id="pay-group">
+        <legend>Payment</legend>
+        <div id="pay-options"></div>
+      </fieldset>
+
+      <div class="order-summary" id="co-summary"></div>
+      <p class="form-error" id="co-error" role="alert"></p>
+      <button class="btn btn-block" type="submit" id="co-submit">Place order</button>
+      <p class="form-note">Demo checkout: no payment is taken and nothing is sent.</p>
+    </form>
+    <div id="co-done" class="co-done" hidden tabindex="-1"></div>
+  </dialog>
+
+  <!-- ACCOUNT -->
+  <dialog class="modal" id="account-modal" aria-labelledby="acc-title">
+    <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close">&times;</button></form>
+    <div id="acc-guest">
+      <h2 id="acc-title">Your account</h2>
+      <div class="tabs" role="tablist" aria-label="Account">
+        <button type="button" role="tab" id="tab-signin" aria-selected="true" aria-controls="panel-signin">Sign in</button>
+        <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register" tabindex="-1">Create account</button>
+      </div>
+      <form id="panel-signin" role="tabpanel" aria-labelledby="tab-signin" novalidate>
+        <div class="form-row"><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+        <div class="form-row"><label>Password<input name="password" type="password" autocomplete="current-password" required></label></div>
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn-block" type="submit">Sign in</button>
+      </form>
+      <form id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden novalidate>
+        <div class="form-row"><label>Full name<input name="name" autocomplete="name" required></label></div>
+        <div class="form-row"><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+        <div class="form-row"><label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label></div>
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn-block" type="submit">Create account</button>
+      </form>
+      <p class="form-note">Demo only: details stay in this browser and passwords are not stored.</p>
+    </div>
+    <div id="acc-user" hidden>
+      <h2 id="acc-hello">Hi</h2>
+      <p class="muted" id="acc-email"></p>
+      <h3>Your orders</h3>
+      <ul class="order-list" id="acc-orders"></ul>
+      <button class="btn btn-ghost btn-block" id="sign-out" type="button">Sign out</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/main.js" defer></script>
 </body>
